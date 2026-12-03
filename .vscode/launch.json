@@ -1,0 +1,75 @@
+{
+    "version": "0.3.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "FW_Agent",
+            "request": "launch",
+            "mainClass": "framework.agent.FW_Agent",
+            "projectName": "Template"
+        },
+        {
+            "type": "java",
+            "name": "FW_AiDriver_Ollama",
+            "request": "launch",
+            "mainClass": "framework.ai.FW_AiDriver_Ollama",
+            "projectName": "Template"
+        },
+        {
+            "type": "java",
+            "name": "FW_AiResponse",
+            "request": "launch",
+            "mainClass": "framework.ai.FW_AiResponse",
+            "projectName": "Template"
+        },
+        {
+            "type": "java",
+            "name": "FW_HttpTransport",
+            "request": "launch",
+            "mainClass": "framework.http.FW_HttpTransport",
+            "projectName": "Template"
+        },
+        {
+            "type": "java",
+            "name": "FW_Audit_Traceroute",
+            "request": "launch",
+            "mainClass": "framework.audits.FW_Audit_Traceroute",
+            "projectName": "Template"
+        },
+        {
+            "type": "java",
+            "name": "FW_NetworkUtils",
+            "request": "launch",
+            "mainClass": "framework.utilities.FW_NetworkUtils",
+            "projectName": "Template"
+        },
+        {
+            "type": "java",
+            "name": "FW_Audit_Ping",
+            "request": "launch",
+            "mainClass": "framework.audits.FW_Audit_Ping",
+            "projectName": "Template"
+        },
+        {
+            "type": "java",
+            "name": "FW_NetworkDetails",
+            "request": "launch",
+            "mainClass": "framework.network.FW_NetworkDetails",
+            "projectName": "Template"
+        },
+        {
+            "type": "java",
+            "name": "FW_Audit_SpeedTest",
+            "request": "launch",
+            "mainClass": "framework.audits.FW_Audit_SpeedTest",
+            "projectName": "Template"
+        },
+        {
+            "type": "java",
+            "name": "Attach to Remote Debug",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 5005
+        }
+    ]
+}

@@ -1,0 +1,38 @@
+# ===============================================================
+# @file: java.prefs
+# @filepath: .vscode/java.prefs
+# @version: 1.0.3
+# @updated: 2026-11-26 06:13:01 PM CST
+# @author: Greg Paskal & Claude
+# @company: MissionWares
+#
+# @description:
+# The Java compiler warning rules the VS Code Java extension (Red Hat) reads, named by java.settings.url in
+# .vscode/settings.json. Unused imports are ignored: every test suite carries one common import block so the
+# suites stay easy to maintain (Greg). Null type safety (unchecked conversion to @Nonnull) is ignored: annotation
+# bookkeeping on method references, not a found defect. Potential null pointer access is ignored: the framework
+# checks nulls in forms this analyzer cannot follow; null pointer access (a value certainly null) stays on. One rule per line
+# (ignore, info, warning, error); the Maven build does not read it.
+#
+# @tags: vscode, java, compiler-warnings, ide-settings, mAi™
+#
+# @changeLog:
+# Date        Author          Version  Description
+# ----------  --------------  -------  --------------------------
+# 2026-11-26  Greg & Claude   1.0.0    Unused imports ignored in the editor: the suites share one common import block by design
+# 2026-11-26  Greg & Claude   1.0.1    Null type safety unchecked conversion ignored (30 warnings on method references such as Double::doubleValue); potential null pointer access stays on
+# 2026-11-26  Greg & Claude   1.0.2    A comment above each rule saying what it controls and why it is set that way
+# 2026-11-26  Greg & Claude   1.0.3    Potential null pointer access ignored: 15 of 15 were false, the null checks written as Objects.nonNull(x) == true, held in a boolean, or made in another method; null pointer access stays a warning
+# ===============================================================
+
+# Controls the "The import ... is never used" warning (ignore: every test suite carries one common import block by design, so most suites hold imports they do not use)
+org.eclipse.jdt.core.compiler.problem.unusedImport=ignore
+
+# Controls the "Null type safety ... needs unchecked conversion to conform to @Nonnull" warning (ignore: raised on method references such as Double::doubleValue, annotation bookkeeping rather than a found defect; the null pointer rules are separate, below)
+org.eclipse.jdt.core.compiler.problem.nullUncheckedConversion=ignore
+
+# Controls the "Potential null pointer access: The variable ... may be null at this location" warning (ignore: the framework checks nulls as Objects.nonNull(x) == true, in a boolean such as hasCors, or in another method, which this analyzer cannot follow; 15 of 15 were false on 2026-11-26)
+org.eclipse.jdt.core.compiler.problem.potentialNullReference=ignore
+
+# Controls the "Null pointer access: The variable ... can only be null at this location" warning (warning: fires only when a value is certainly null, so the house style cannot fool it)
+org.eclipse.jdt.core.compiler.problem.nullReference=warning
